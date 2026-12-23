@@ -1,7 +1,6 @@
 import {
   setWorldConstructor,
   World,
-  IWorldOptions,
   Before,
   After,
   AfterStep,
@@ -18,29 +17,16 @@ setDefaultTimeout(30 * 1000);
 const tracesDir = 'reports/traces';
 const videosDir = 'reports/videos';
 
-export interface CbWorld extends World {
-  browser: Browser;
-  context: BrowserContext;
-  page: Page;
-  secondPage?: Page;
-  testName: string;
-  startTime: Date;
-}
-
-export class PlaywrightWorld extends World implements CbWorld {
+export class CbWorld extends World {
   browser!: Browser;
   context!: BrowserContext;
   page!: Page;
   secondPage?: Page;
   testName!: string;
   startTime!: Date;
-
-  constructor(options: IWorldOptions) {
-    super(options);
-  }
 }
 
-setWorldConstructor(PlaywrightWorld);
+setWorldConstructor(CbWorld);
 
 Before(async function (this: CbWorld, { pickle }) {
   cb.setWorld(this);
