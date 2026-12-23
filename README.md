@@ -12,9 +12,9 @@ A CucumberJS + Playwright project for testing the Sauce Demo website, with integ
 
 This project comes with the CB reporter already integrated. However, if you would like to integrate the CB reporter into a different project, follow these steps:
 
-Add `@cloudbeat/cucumber` dependency to your project:
+Add `@cloudbeat/cucumber` as a dev dependency to your project:
 ```
-npm i @cloudbeat/cucumber --save
+npm i -D @cloudbeat/cucumber
 ```
 
 Modify `cucumber.js` to use the CB reporter:
